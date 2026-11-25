@@ -105,6 +105,13 @@ Las listas se filtran según la operación (por ejemplo, *Iniciar orden* solo mu
 - **Catálogo de productos por proveedor**: qué repuestos suministra cada proveedor y a qué costo; **comparación de precios** de un repuesto entre proveedores (del más barato al más caro).
 - **Evaluación de desempeño**: calificación de 1 a 5 por **calidad** de los productos y **puntualidad** de las entregas, con comentario; corrección y eliminación de evaluaciones.
 
+### 6. Exportación de Orden de Servicio Detallada
+- Nueva opción **"Exportar Orden de Servicio"** (menú *Gestión de servicios*, opción 21): se ingresa el ID del servicio y se genera el archivo `orden_servicio_[ID].txt` en la raíz del proyecto.
+- Una sola consulta con **JOINs** (`servicios` → `vehiculos` → `clientes` y `LEFT JOIN` a `servicios_repuestos` → `repuestos`) recupera los datos del servicio (fecha, problema, mano de obra), del vehículo (placa, marca, modelo), del cliente (nombre, documento) y la lista de repuestos usados (cantidad y precio unitario de venta).
+- El documento incluye secciones de cliente, vehículo, detalle de la reparación, tabla de repuestos con subtotales y resumen de costos (subtotal de repuestos, mano de obra y total a pagar).
+- Si el ID no corresponde a ningún servicio se muestra un mensaje claro; al terminar se confirma el nombre del archivo creado.
+- Código en el paquete `com.carmotors.evaluacion`: `ExportacionOrdenDAO`/`ExportacionOrdenDAOJdbc` (DAO), `OrdenServicioExportada` (objeto con toda la información) y `ExportacionOrdenServicio` (arma y guarda el reporte).
+
 ---
 
 ## Modelo de la base de datos

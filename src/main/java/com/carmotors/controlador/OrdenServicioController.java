@@ -22,6 +22,7 @@
  */
 package com.carmotors.controlador;
 
+import com.carmotors.servicio.ExportacionOrdenServicio;
 import com.carmotors.excepcion.DatoInvalidoException;
 import com.carmotors.modelo.EstadoServicio;
 import com.carmotors.modelo.OrdenServicio;
@@ -33,7 +34,8 @@ import com.carmotors.vista.ClienteVista;
 import com.carmotors.vista.InventarioVista;
 import com.carmotors.vista.OrdenServicioVista;
 import com.carmotors.vista.VistaConsola;
-
+import java.io.IOException;
+import java.nio.file.Path;
 import java.sql.SQLException;
 import java.util.List;
 
@@ -80,8 +82,17 @@ public class OrdenServicioController extends ControladorBase {
         registrar("18", () -> cambiarActividad());
         registrar("19", () -> eliminarTecnico());
         registrar("20", () -> recepcionRapida());
+        registrar("21", () -> exportarOrden());
     }
+    private void exportarOrden() throws SQLException, IOException {
+        referencia("Órdenes registradas", () -> vista.mostrarOrdenes(servicio.listarOrdenes()));
+        int id = consola.leerEntero("ID del servicio a exportar: ");
 
+        Path archivo = new ExportacionOrdenServicio().exportarOrden(id);
+
+        consola.mostrarExito("Reporte generado con éxito: " + archivo.getFileName());
+
+    }
     // Visto en clase: try / catch / throw / throws -> S10Demo03ExcepcionesMain (Sesión 10)
     private void crearOrden() throws SQLException {
         referencia("Vehículos registrados", () -> clientes.mostrarVehiculos(servicio.listarVehiculos()));

@@ -52,7 +52,8 @@ public class OrdenServicioVista implements VistaMenu {
             "Actualizar datos de un técnico",
             "Activar / desactivar técnico",
             "Eliminar técnico sin historial",
-            "Recepción rápida: cliente + vehículo + orden");
+            "Recepción rápida: cliente + vehículo + orden",
+            "Exportar Orden de Servicio");// para el examen agregue esta opcion numero 21
 
     // Visto en clase: encapsulamiento: private + getters + validación -> S06Demo00Billetera y S06Demo01PerfilUsuario (Sesión 06)
     private final VistaConsola consola;
